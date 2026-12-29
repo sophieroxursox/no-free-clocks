@@ -17,7 +17,7 @@ It started as an experiment in how someone can explore an active research fronti
 
 ## TL;DR
 1. **Three "No-Free-Lunch" Cancellations:** Naive shortcuts to sharpening a single clock against the speculative √(2t_P/T) floor—stretching baseline *L* (TUR), raising ²²⁹Th crystal doping *n* (defect broadening Δν ∝ n), or entangling *N* atoms in GHZ states (Huelga loss)—trigger exact algebraic cancellations.
-2. **Differential Causal Networks:** Breaking past these walls requires shifting from one sharp clock to two cross-correlated nodes (*A* and *B*) using Time-Delay Interferometry (TDI) and spatial overlap (*d* = 0 vs. *d* ≫ *L*) to separate local noise, laser drift, gravitational waves, and holographic jitter.
+2. **Differential Causal Networks:** Breaking past these walls requires shifting from one sharp clock to two cross-correlated nodes (*A* and *B*) using common-mode rejection (optical dark-port nulling or TDI) and spatial overlap (*d* = 0 vs. *d* ≫ *L*) to separate local noise, laser drift, gravitational waves, and holographic jitter.
 
 ## Looking for Specialist Sanity Checks!
 If you work in atomic/nuclear clocks, quantum metrology, or interferometry, I’d genuinely appreciate corrections via **GitHub Issues**
