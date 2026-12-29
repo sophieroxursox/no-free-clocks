@@ -1,0 +1,267 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+
+\definecolor{navy}{RGB}{20,54,110}
+\definecolor{softbg}{RGB}{242,246,252}
+\definecolor{accent}{RGB}{110,35,115}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.28}
+
+\title{\textbf{No Free Clock: Cancellations, Limits, and Differential Fingerprints\\for Probing the Quantum Floor of Time}}
+\author{Sophie Jones}
+\date{December 26, 2026\\[4pt]
+\small\textit{Human curated, AI assisted conceptual synthesis \& order-of-magnitude thought-experiment blueprint}\\
+\small\textit{(Not a peer-reviewed claim of novelty; established physics, active 2025--2026 frontier,\\
+and speculative quantum-gravity models are explicitly separated throughout.)}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every effort to measure the fundamental graininess of time runs into two distinct walls: the \emph{watch wall} (thermodynamic, quantum, and materials noise inside physical clocks) and the \emph{floor wall} (speculative quantum-gravity jitter in the light-travel delay itself). Using order-of-magnitude scaling checks grounded in late-2026 experimental benchmarks, we highlight three naive shortcuts to sharpening a clock that trigger exact algebraic cancellations wiping out the intended gain. Breaking through requires shifting from a single sharper clock to \emph{differential causal networks}---using coherence, error correction, or dark-port photon counting to separate four distinct timing-noise fingerprints.
+\end{abstract}
+
+\section{Core Result: Three ``No-Free-Lunch'' Cancellations}
+
+We adopt the speculative candidate \emph{holographic / causal-diamond} timing floor as a common benchmark across a light round-trip distance $2L$ (duration $T = 2L/c$),
+\begin{equation}
+  \delta L_{\mathrm{holo}} \sim \sqrt{\ell_P L}
+  \quad\Longleftrightarrow\quad
+  \left(\frac{\delta t}{T}\right)_{\mathrm{holo}}
+  \sim \sqrt{\frac{\ell_P}{L}}
+  = \sqrt{\frac{2 t_P}{T}}
+  \approx \frac{3.3 \times 10^{-22}}{\sqrt{T/\mathrm{s}}},
+\end{equation}
+where $\ell_P = \sqrt{\hbar G / c^3} \approx 1.616 \times 10^{-35}\,\mathrm{m}$, $t_P = \ell_P/c \approx 5.391 \times 10^{-44}\,\mathrm{s}$, and $m_P = \sqrt{\hbar c / G} \approx 2.176 \times 10^{-8}\,\mathrm{kg}$. Equating three standard watch-wall bounds to Eq.~(1) produces three exact cancellations, summarized in Table~\ref{tab:cancellations}. Figures~\ref{fig:triple}, \ref{fig:tournament}, and~\ref{fig:entanglement} visualize these crossovers directly.
+
+\begin{table}[!htbp]
+\centering
+\caption{Three naive clock-sharpening shortcuts and their exact cancellation walls against $\sqrt{2t_P/T}$.}
+\label{tab:cancellations}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Shortcut Attempted} & \textbf{Watch-Wall Bound} & \textbf{What Cancels} & \textbf{Resulting Hard Wall} \\
+\midrule
+\textbf{1. Stretch arm $L$}\newline (classical Markovian clock, TUR)
+  & $\dfrac{\delta t}{T} \ge \sqrt{\dfrac{2 k_B T_{\mathrm{env}}}{P\,T}}$
+  & $L$ and $T$ identically
+  & $P_* \sim \dfrac{k_B T_{\mathrm{env}}}{t_P} \approx 7.7\times 10^{22}\,\mathrm{W}$ at $300\,\mathrm{K}$ ($\sim 2.6\times 10^{11}\,\mathrm{W}$ at $1\,\mathrm{nK}$; $c^5/G$ at $T_P$). Entropy cost $\Delta S_*/k_B \sim 2L/\ell_P$. \\[10pt]
+\textbf{2. Raise doping $n$}\newline ($^{229}\mathrm{Th\!:\!CaF_2}$ speck, $\Delta\nu \propto n$)
+  & $\sigma_y(T) = \dfrac{1}{\omega_{\mathrm{Th}}\sqrt{N_{\mathrm{Th}}\tau_{\mathrm{coh}} T}}$
+  & Doping $n$\newline ($N_{\mathrm{Th}} \propto n$, $\tau_{\mathrm{coh}} \propto 1/n$)
+  & Flat at $\sim 46\times$ above $\sqrt{2t_P/T}$ for $\Delta\nu = 20\,\mathrm{kHz}$ ($\tau_{\mathrm{coh}} \approx 8.0\,\mu\mathrm{s}$). Needs $\Delta\nu \lesssim 9.4\,\mathrm{Hz}$ ($\tau_{\mathrm{coh}} \gtrsim 16.8\,\mathrm{ms}$). \\[10pt]
+\textbf{3. Entangle $N$ atoms}\newline (GHZ state, independent Markovian loss)
+  & $\sigma_y(T) = \dfrac{1}{\omega N \sqrt{(\tau_{\mathrm{coh}}/N)\,T}}$
+  & $N$'s Heisenberg boost (Huelga 1997)
+  & Snaps back to SQL ($\propto N^{-1/2}$ up to $\sqrt{e}$); see entanglement ladder for $^{87}\mathrm{Sr}$ and isolated $^{229}\mathrm{Th}$ ions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Additional mass and gravity crossovers.}
+Balancing the Salecker--Wigner center-of-mass quantum uncertainty $\delta t_{\mathrm{SW}}/T \ge \sqrt{\hbar/(mc^2 T)}$ against Eq.~(1) cancels $L$ and $T$ once more, fixing a universal mass crossover at
+\begin{equation}
+  m_* \sim \frac{m_P}{2} \approx 10.9\,\mu\mathrm{g}.
+\end{equation}
+For $^{229}\mathrm{Th\!:\!CaF_2}$ ($\rho = 3{,}180\,\mathrm{kg/m^3}$, $f_{\mathrm{Th}} \approx 2.0204\times 10^{15}\,\mathrm{Hz}$, $n = 10^{18}\,\mathrm{cm^{-3}}$), a speck of mass $m_*$ has diameter $\sim 187\,\mu\mathrm{m}$ and contains $N_{\mathrm{Th}} \approx 3.4\times 10^{12}$ clock nuclei. In the idealized zero-defect limit, its internal SQL equals $\delta t_{\mathrm{SW}}$ at a unique baseline $T_* = c^2/(\omega_{\mathrm{Th}}^2 \eta \hbar) \approx 16.8\,\mathrm{ms}$ ($L_* \approx 2{,}520\,\mathrm{km}$), where $\eta = n/\rho$. While acoustic crossing ($\sim 29\,\mathrm{ns}$ at $v_s \approx 6.5\,\mathrm{km/s}$) keeps the speck rigid on millisecond loops, $300\,\mathrm{K}$ thermal radiation ($\sim 5\times 10^{-5}\,\mathrm{W}$, $\sim 4.5\times 10^{15}$ IR photons/s) precludes wide spatial cat states. Far above $m_*$, preventing gravitational collapse ($\delta L \ge 2Gm/c^2$) yields the Ng--van Dam limit $\delta L_{\mathrm{NvD}} \sim \ell_P^{2/3} L^{1/3}$ at optimal mass $m_{\mathrm{opt}} \sim m_P (L/\ell_P)^{1/3}$.
+
+\paragraph{Vacuum entanglement ladder ($\tau_{\mathrm{coh}} = 10\,\mathrm{s}$).}
+Because $T$ cancels against $\sqrt{2t_P/T}$ at every rung, the required atom/ion counts are:
+\begin{itemize}
+  \item \textbf{Unentangled SQL ($\propto N^{-1/2}$):} $N_{\mathrm{SQL}} \approx 1.3\times 10^{11}$ $^{87}\mathrm{Sr}$ atoms ($\omega_{\mathrm{Sr}} \approx 2.70\times 10^{15}\,\mathrm{rad/s}$; mass $\sim 18.5\,\mathrm{pg}$, occupying a $\sim 2.1\,\mathrm{mm}$ cube at $407\,\mathrm{nm}$ lattice spacing, which must be anchored to mass $\gg m_P$ to suppress Salecker--Wigner fuzz) or $\sim 5.8\times 10^{9}$ isolated $^{229}\mathrm{Th}$ ions ($\omega_{\mathrm{Th}} \approx 1.27\times 10^{16}\,\mathrm{rad/s}$).
+  \item \textbf{Non-Markovian / Zeno GHZ ($\propto N^{-3/4}$, noise $\propto e^{-(t/\tau)^2}$):} $N_{\mathrm{Zeno}} = N_{\mathrm{SQL}}^{2/3} \approx 2.5\times 10^{7}$ $^{87}\mathrm{Sr}$ atoms or $\sim 3.2\times 10^{6}$ $^{229}\mathrm{Th}$ ions.
+  \item \textbf{Ideal / QEC-protected GHZ ($\propto N^{-1}$):} $N_{\mathrm{GHZ}} = \sqrt{N_{\mathrm{SQL}}} \approx 3.6\times 10^{5}$ $^{87}\mathrm{Sr}$ atoms or $\sim 7.6\times 10^{4}$ $^{229}\mathrm{Th}$ ions. Under unprotected Markovian loss, however, $\tau_{\mathrm{GHZ}} = \tau_{\mathrm{coh}}/N$ collapses $10\,\mathrm{s}$ to $\sim 28\,\mu\mathrm{s}$ for $N = 3.6\times 10^5$, reproducing Huelga's snapback to SQL.
+\end{itemize}
+
+\noindent\textbf{Everyday picture:} Detecting a trembling floor with a sloppy watch fails regardless of hallway length; crowding more out-of-tune singers onto a stage fails to clarify the note; and tying $360{,}000$ tightrope walkers to one bar fails the instant one walker sneezes.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_triple_point.pdf}
+  \caption{(a)~Watch walls versus candidate spacetime-jitter floors at the idealized $^{229}\mathrm{Th\!:\!CaF_2}$ triple point ($m_* \approx 10.9\,\mu\mathrm{g}$, $L_* \approx 2{,}520\,\mathrm{km}$). Bare $\ell_P/L \approx 6\times 10^{-42}$ lies below the vertical range. (b)~Scaling of the zero-defect triple-point baseline $L_*$ with doping density $n$, benchmarked against LIGO and LISA.}
+  \label{fig:triple}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_tournament.pdf}
+  \caption{(a)~Head-to-head fractional timing jitter $\delta t/T$ across measurement time $T$ comparing realistic defect-broadened $^{229}\mathrm{Th\!:\!CaF_2}$, a squeezed $^{27}\mathrm{Al}^{+}$ optical ion clock (Sorci \emph{et al.}, 2026), and a GQuEST-scale ($7\,\mathrm{m}$, illustrative $10\,\mathrm{kW}$) homodyne floor against $\sqrt{2t_P/T}$. (b)~Exact doping cancellation under $\Delta\nu \propto n$ (Radkevich \emph{et al.}, Dec.\ 2026), flattening $\sigma_y(1\,\mathrm{s})$ $\sim 46\times$ above $\sqrt{2t_P}$.}
+  \label{fig:tournament}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_entanglement.pdf}
+  \caption{Cancellation~\#3 across isolated vacuum ensembles ($\tau_{\mathrm{coh}} = 10\,\mathrm{s}$, $T = 1\,\mathrm{s}$): (a)~$^{87}\mathrm{Sr}$ optical lattice atoms and (b)~isolated $^{229}\mathrm{Th}$ ions. Gold stars mark crossings with $\sqrt{2t_P/T}$ at $N_{\mathrm{GHZ}}$, $N_{\mathrm{Zeno}}$, and $N_{\mathrm{SQL}}$; unprotected Markovian loss snaps GHZ states back to the red dotted line.}
+  \label{fig:entanglement}
+\end{figure}
+
+\section{Blueprint: Differential Dual-Node Clock Architecture}
+
+Because general relativity provides no global master clock---demonstrated operationally by Pulsar Timing Arrays, LIGO's H1--L1 $\pm 10.01\,\mathrm{ms}$ causal light-travel window, and LISA's Time-Delay Interferometry (TDI)---any clean test links two or more local nodes ($A, B$) over a baseline $L$ with tunable separation $d$ and relative angle $\theta$, as illustrated in Fig.~\ref{fig:arch}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \node[draw=navy, thick, rounded corners=4pt, fill=softbg, text width=3.5cm, align=center, minimum height=1.25cm] (A) at (0,0)
+    {\textbf{Node A}\\Anchored Clock /\\Dark-Port Sensor};
+  \node[draw=navy, thick, rounded corners=4pt, fill=softbg, text width=3.5cm, align=center, minimum height=1.25cm] (B) at (9.4,0)
+    {\textbf{Node B}\\Partner Clock /\\Interferometer Arm};
+  \node[draw=accent, thick, rounded corners=4pt, fill=white, text width=8.2cm, align=center, minimum height=1.0cm] (tdi) at (4.7,-1.75)
+    {\textbf{Time-Delay Recombination (TDI-like Differential Stage)}\\Cancels classical laser/oscillator drift $\;\longrightarrow\;$ outputs $C_{AB}(f, d, \theta)$};
+
+  \draw[<->, very thick, navy] (A.east) -- node[above]{optical link ($T = 2L/c$, separation $d$, angle $\theta$)} (B.west);
+  \draw[->, thick, accent] (A.south) |- (tdi.west);
+  \draw[->, thick, accent] (B.south) |- (tdi.east);
+\end{tikzpicture}
+\caption{Conceptual dual-node causal timing network. Rather than trusting one ideal clock, delayed cross-correlation $C_{AB}(f,d,\theta)$ centered near $f_c = c/(2L)$ isolates true spacetime correlations from local and common-mode noise.}
+\label{fig:arch}
+\end{figure}
+
+\section{The Four-Noise Fingerprint Matrix}
+
+Table~\ref{tab:fingerprints} separates candidate quantum-spacetime jitter from the three dominant impostors in the cross-power spectrum $C_{AB}(f, d, \theta)$. Figure~\ref{fig:xcorr} illustrates this separation quantitatively.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cross-correlation fingerprints distinguishing four classes of timing noise. Note: exact prefactors and high-$\ell$ angular scaling depend on the specific holographic model; simple transverse Hogan noise was ruled out by the Fermilab Holometer (2015--2016).}
+\label{tab:fingerprints}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Noise Source} & \textbf{Spatial Correlation ($A$ vs.\ $B$)} & \textbf{Frequency Signature} & \textbf{TDI Cancellation?} \\
+\midrule
+\textbf{1. Local ``sneezes''}\newline (atomic, thermal, readout)
+  & Zero across separate nodes; averages down as $1/\sqrt{T_{\mathrm{int}}}$
+  & White floor or narrow lines (trap / mirror violin modes)
+  & No --- suppressed by $A\times B$ cross-correlation \\[6pt]
+\textbf{2. Common-mode drift}\newline (laser / cavity / oscillator)
+  & $\sim 100\%$ locked, independent of separation $d$ and angle $\theta$
+  & Low-frequency ($1/f$, thermal drift) with predictable phase lag
+  & Yes --- cleanly subtracted by delayed recombination \\[6pt]
+\textbf{3. Classical GWs}\newline (e.g., GW250114, PTAs)
+  & Quadrupolar ($+/\times$ polarization flip, e.g., H1--L1 $-1$ sign; Hellings--Downs curve); flat plane wave on Earth ($\Delta t_{\mathrm{curv}} \sim 6\times 10^{-21}\,\mathrm{s}$ for $400\,\mathrm{Mpc}$)
+  & Coherent chirps (Hz--kHz, dHz) or red stochastic power law (nHz)
+  & No --- leaves genuine differential strain signal \\[6pt]
+\textbf{4. Holographic jitter}\newline (\emph{speculative}; Verlinde--Zurek)
+  & Overlap-dependent: correlated in shared causal diamonds, fades when disjoint; low-$\ell$ spherical-harmonic pattern
+  & Broadband around $f_c = c/(2L)$; benchmark ASD $\sqrt{S_h} \sim \sqrt{\ell_P/c} = \sqrt{t_P} \approx 2.3\times 10^{-22}\,\mathrm{Hz^{-1/2}}$
+  & Survives if causal delay $T_{AB}$ itself fluctuates stochastically \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_cross_corr.pdf}
+  \caption{Synthetic demonstration of the four-noise fingerprint matrix ($L = 7\,\mathrm{m}$, $f_c = c/(2L) \approx 21.4\,\mathrm{MHz}$, $M = 6{,}000$ segments). \textbf{(a)}~In raw single-node strain, the benchmark holographic envelope ($\sqrt{t_P}$) is buried beneath white local noise, narrow single-node lines ($28$ and $35\,\mathrm{MHz}$), common-mode $1/f$ drift, and an anti-correlated GW tone ($12\,\mathrm{MHz}$). \textbf{(b)}~After TDI subtraction ($52\,\mathrm{dB}$ amplitude rejection), $\mathrm{Re}[C_{AB}(f)]$ cleanly separates all four components: the GW tone flips negative, the $28\,\mathrm{MHz}$ single-node line leaves only zero-mean variance scatter, and the illustrative causal-diamond bump appears for shared diamonds ($d = 0$) while vanishing in the disjoint control ($d \gg L$). \textbf{(c)}~Idealized broadband Dicke-radiometer integration time for $\mathrm{SNR} = 5$ across $\Delta f = 20\,\mathrm{MHz}$ assuming flat white homodyne noise and zero optical/thermal loss; real mirror coating noise, losses, and non-flat spectra push required run times higher unless mitigated by dark-port photon counting.}
+  \label{fig:xcorr}
+\end{figure}
+
+\section{Experimental Landscape (December 2026 Snapshot)}
+
+Table~\ref{tab:exp} summarizes the leading active experiments and proposals benchmarking the watch wall and floor wall as of late 2026.
+
+\begin{table}[!htbp]
+\centering
+\caption{Representative experiments and proposals benchmarking the watch wall and floor wall as of late 2026.}
+\label{tab:exp}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{Platform} & \textbf{Scale / Tech} & \textbf{Current Performance or Proposal} & \textbf{Primary Target} \\
+\midrule
+\textbf{QUEST} (Cardiff)
+  & $\sim 1.8\,\mathrm{m}$ tabletop Michelson, MHz band
+  & $3\times 10^{-20}\,\mathrm{Hz^{-1/2}}$ at $40\,\mathrm{MHz}$ (PRL 2025; $\sim 130\times$ above bare $\sqrt{t_P}$)
+  & High-frequency spacetime fluctuations \\[4pt]
+\textbf{GQuEST} (Caltech / Fermilab / JPL)
+  & $\sim 7\,\mathrm{m}$ tabletop, $1550\,\mathrm{nm}$ + SNSPD photon counting
+  & Under construction (2026); dark-port counting strongly cuts wait time vs.\ homodyne (PRX 2025). Illustrative $10\,\mathrm{kW}$ model: $6.3\times 10^{-20}\,\mathrm{Hz^{-1/2}}$ homodyne floor; $\sim 270$ ideal signal photons/s ($\Delta f = 20\,\mathrm{MHz}$, zero loss)
+  & Verlinde--Zurek geontropic noise \\[4pt]
+\textbf{Squeezed $^{27}\mathrm{Al}^{+}$ ion}
+  & Single ion, $\sim 5\,\mathrm{MHz}$ trap
+  & Proposal (PRL Apr.\ 2026): vacuum 2nd-order Doppler $\sim 2.1\times 10^{-19}$; $20\,\mathrm{dB}$ squeezing boosts it to $\sim 2.1\times 10^{-17}$
+  & Superposed proper time (not Planck floor) \\[4pt]
+\textbf{$^{87}\mathrm{Sr}$ lattice} (JILA)
+  & $\sim 40{,}000$ anchored atoms
+  & $\sigma_y \approx 4.8\times 10^{-17}/\sqrt{\tau}$; $8.1\times 10^{-19}$ systematic (PRL 2024). Current optical-clock GHZ states reach $\sim 10$--$20$ atoms
+  & Redshift, dark matter, clock networks \\[4pt]
+\textbf{$^{229}\mathrm{Th\!:\!CaF_2}$ clock}
+  & $2.0204\,\mathrm{PHz}$ ($148.4\,\mathrm{nm}$) solid-state isomer
+  & First operational clocks (Oct.\ 2026): $\sim 5\times 10^{-13}$ to $3\times 10^{-12}$ at $1\,\mathrm{s}$ (averaging toward $\sim 10^{-15}$/day); $196\,\mathrm{K}$ point targets $<10^{-18}$
+  & High-$f$ nuclear clock; defect-limited \\[4pt]
+\textbf{Clock-satellite pair} (Ganapathy et al.)
+  & Two spacecraft, $\sim 10^7\,\mathrm{km}$, 19-digit Sr/Yb/Lu clocks
+  & Proposal (PRD Dec.\ 2026) exchanging continuous laser pulses
+  & Decihertz GWs (LIGO--LISA gap) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Epistemic Status and Falsification Criteria}
+
+\begin{itemize}
+  \item \textbf{Established physics:} Salecker--Wigner bound, classical TUR clock bound, Huelga's no-go theorem, laser shot-noise scaling, Time-Delay Interferometry, gravitational redshift, and LIGO/PTA causal cross-correlations.
+  \item \textbf{Active 2025--2026 frontier:} Coherent quantum clockworks surpassing classical TUR bounds (subject to classical tick-readout entropy costs, PRL Nov.\ 2025); $^{229}\mathrm{Th\!:\!CaF_2}$ defect-site control; squeezed-ion proper-time signatures; dark-port photon counting (GQuEST).
+  \item \textbf{Speculative / unproven:} Existence, exact numerical prefactor, and full 4D quantum-gravity derivation of $\sqrt{\ell_P L}$ causal-diamond fluctuations and indefinite causal order.
+\end{itemize}
+
+\paragraph{Falsification kill conditions.}
+\begin{enumerate}
+  \item Finding no excess cross-correlated noise at or below $\sqrt{S_h} \sim \sqrt{t_P}$ across overlapping dark-port interferometers rules out order-unity holographic causal-diamond noise.
+  \item Achieving $\Delta\nu < 10\,\mathrm{Hz}$ at high $^{229}\mathrm{Th}$ concentration via defect-free symmetric crystal sites breaks Cancellation~\#2.
+  \item Realizing non-Markovian or quantum-error-corrected multi-atom entanglement breaks Cancellation~\#3.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This synthesis was developed in collaboration with Gemini (Google), which assisted with cross-domain scaling checks, LaTeX formatting, and the synthetic demonstration scripts. All physical claims, calculations, and literature citations were independently reviewed and verified by the author.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{SW1958} H.~Salecker and E.~P.~Wigner, \emph{Phys.\ Rev.}\ \textbf{109}, 571 (1958).
+\bibitem{NvD1994} Y.~J.~Ng and H.~van Dam, \emph{Mod.\ Phys.\ Lett.\ A}\ \textbf{9}, 335 (1994).
+\bibitem{Huelga1997} S.~F.~Huelga \emph{et al.}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{79}, 3865 (1997).
+\bibitem{Zych2011} M.~Zych, F.~Costa, I.~Pikovski, and \v{C}.~Brukner, \emph{Nat.\ Commun.}\ \textbf{2}, 505 (2011).
+\bibitem{Erker2017} P.~Erker \emph{et al.}, \emph{Phys.\ Rev.\ X}\ \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson \emph{et al.}, \emph{Phys.\ Rev.\ X}\ \textbf{11}, 021029 (2021).
+\bibitem{VZ2021} E.~P.~Verlinde and K.~M.~Zurek, \emph{Phys.\ Lett.\ B}\ \textbf{822}, 136663 (2021); \emph{Phys.\ Rev.\ D}\ \textbf{106}, 106011 (2022).
+\bibitem{Bothwell2022} T.~Bothwell \emph{et al.}, \emph{Nature}\ \textbf{602}, 420--424 (2022).
+\bibitem{Aeppli2024} A.~Aeppli \emph{et al.}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{133}, 023401 (2024).
+\bibitem{GQuEST2025} S.~M.~Vermeulen \emph{et al.}\ (GQuEST), \emph{Phys.\ Rev.\ X}\ \textbf{15}, 011034 (Feb.\ 2025).
+\bibitem{QUEST2025} Cardiff QUEST Collaboration, \emph{Phys.\ Rev.\ Lett.}\ \textbf{135}, 101402 (Sept.\ 2025).
+\bibitem{Sharmila2025}
+B.~Sharmila, S.~M.~Vermeulen, and A.~Datta, \emph{Nat.\ Commun.} \textbf{17}, 701 (2026) [arXiv:2505.22892].
+\bibitem{Wadhia2025} S.~Wadhia, F.~Meier, M.~Huber, M.~T.~Mitchison, P.~Erker, N.~Ares \emph{et al.}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{135}, 200407 (Nov.\ 2025).
+\bibitem{Ooi2026} T.~Ooi \emph{et al.}, \emph{Nature}\ \textbf{650}, 72--78 (Feb.\ 2026).
+\bibitem{Sorci2026} J.~Sorci, J.~Foo, D.~Leibfried, C.~Sanner, and I.~Pikovski, \emph{Phys.\ Rev.\ Lett.}\ \textbf{136}, 163602 (Apr.\ 2026).
+\bibitem{Toscani2026} L.~Toscani De Col \emph{et al.}, \emph{Nature}\ \textbf{658}, 897--902 (Oct.\ 2026).
+\bibitem{Huang2026} Huang \emph{et al.}, \emph{Nature}\ \textbf{658}, 903--908 (Oct.\ 2026).
+\bibitem{Radkevich2026}
+A.~A.~Radkevich, S.~D.~Krasin, O.~V.~Khronusova, and N.~O.~Zhadnov, arXiv:2612.18905 (Dec.~2026).
+\bibitem{Ganapathy2026}
+D.~Ganapathy, D.~Singh, S.~Singamsetty, and S.~Kolkowitz, \emph{Phys.\ Rev.\ D} \textbf{114}, 122002 (Dec.~2026).
+\end{thebibliography}
+
+\end{document}
