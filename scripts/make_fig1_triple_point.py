@@ -84,7 +84,7 @@ def main():
               label=r"Ng--van Dam $(\ell_P/L)^{2/3}$")
     ax.scatter([m_star], [dt_star / T_star], s=180, marker="*", color="gold",
                edgecolor="black", zorder=10,
-               label=rf"Triple point (${m_star * 1e6:.1f}\,\mu$g)")
+               label=rf"Triple point (${m_star * 1e9:.1f}\,\mu$g)")
     ax.axvline(m_P, color="#6e2373", alpha=0.22, lw=1.3)
     ax.text(m_P * 1.4, 2e-7, r"$m_P \approx 22\,\mu$g", color="#6e2373",
             fontsize=8, rotation=90, va="top")
