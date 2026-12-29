@@ -23,6 +23,6 @@ It started as an experiment in how someone can explore an active research fronti
 If you work in atomic/nuclear clocks, quantum metrology, or interferometry, I’d genuinely appreciate corrections via **GitHub Issues**
 
 ## Repository Contents
-* [`no-free-clock.pdf`](./no-free-clock.pdf) — Compiled 6-page synthesis & figures
+* [`No_Free_Clock.pdf`](./No_Free_Clock.pdf) — Compiled 6-page synthesis & figures
 * [`main.tex`](./main.tex) — LaTeX source
 * [`scripts/`](./scripts/) — Python scripts used to compute the scaling bounds and generate Figures 1–3 and 5 (requires `numpy` and `matplotlib`)
