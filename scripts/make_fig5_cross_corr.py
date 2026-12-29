@@ -59,8 +59,8 @@ def main():
     asd_gw = 3.5e-22 * np.exp(-0.5 * ((f - 12e6) / 0.45e6)**2)
     asd_holo = np.sqrt(t_P) * np.exp(-0.5 * ((f - f_c) / 6.5e6)**2)
 
-    nA = cgauss(rng, (N_SEGMENTS, len(f)), asd_white + line_A)
-    nB = cgauss(rng, (N_SEGMENTS, len(f)), asd_white + line_B)
+    nA = cgauss(rng, (N_SEGMENTS, len(f)), np.sqrt(asd_white**2 + line_A**2))
+    nB = cgauss(rng, (N_SEGMENTS, len(f)), np.sqrt(asd_white**2 + line_B**2))
     cm = cgauss(rng, (N_SEGMENTS, len(f)), asd_cm)
     gw = cgauss(rng, (N_SEGMENTS, len(f)), asd_gw)
 
@@ -109,8 +109,9 @@ def main():
     ax2.axhline(0, color="gray", lw=0.8)
     ax2.axvline(f_c / 1e6, color="#6e2373", ls=":", alpha=0.55)
     ax2.text(12.8, -14.2, "GW\n(−1 flip)", fontsize=7.2, color="#1f5aa6", ha="left")
-    ax2.text(28.0, 8.6, "A-line\nvariance", fontsize=6.9, color="dimgray", ha="center")
-    ax2.set_ylim(-16, 12)
+    ax2.text(27.0, 9.0, "A-line\nvariance", fontsize=6.7, color="dimgray", ha="right")
+    ax2.text(36.0, 9.0, "B-line\nvariance", fontsize=6.7, color="dimgray", ha="left")
+    ax2.set_ylim(-16, 12.5)
     ax2.set_title(r"(b) TDI Cross-Spectrum $\mathrm{Re}[C_{AB}(f)]$")
     ax2.set_xlabel("Frequency (MHz)")
     ax2.set_ylabel(r"$\mathrm{Re}[C_{AB}]$ ($\times 10^{-44}$ Hz$^{-1}$)")
@@ -122,7 +123,7 @@ def main():
     asd_loc = np.logspace(-21, -18, 250)
     T_req_s = SNR_TARGET**2 / (2.0 * DF_BW_HZ * (t_P / asd_loc**2)**2)
     ax3.loglog(asd_loc, T_req_s, color="#b22222", lw=2.3,
-               label=rf"Homodyne SNR$={SNR_TARGET:g}$ ($\Delta f = {DF_BW_HZ / 1e6:g}$ MHz)")
+               label=rf"Homodyne SNR$={SNR_TARGET:g}$ (flat ${DF_BW_HZ / 1e6:g}$ MHz)")
     for val, name, col, dy in [
         (3.0e-20, "QUEST\n(~3 min)", "#1f5aa6", 0.16),
         (6.3e-20, "GQuEST 10 kW\n(~57 min)", "#1c6e3d", 4.0),
