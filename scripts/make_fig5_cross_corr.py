@@ -112,7 +112,7 @@ def main():
     ax2.text(27.0, 9.0, "A-line\nvariance", fontsize=6.7, color="dimgray", ha="right")
     ax2.text(36.0, 9.0, "B-line\nvariance", fontsize=6.7, color="dimgray", ha="left")
     ax2.set_ylim(-16, 12.5)
-    ax2.set_title(r"(b) TDI Cross-Spectrum $\mathrm{Re}[C_{AB}(f)]$")
+    ax2.set_title(r"(b) Differential Cross-Spectrum $\mathrm{Re}[C_{AB}(f)]$")
     ax2.set_xlabel("Frequency (MHz)")
     ax2.set_ylabel(r"$\mathrm{Re}[C_{AB}]$ ($\times 10^{-44}$ Hz$^{-1}$)")
     ax2.grid(True, alpha=0.22)
