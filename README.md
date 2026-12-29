@@ -4,7 +4,7 @@ Conceptual synthesis &amp; order-of-magnitude comparison of clock limits vs. dua
 
 # No Free Clock: Probing the Quantum Floor of Time (Conceptual Synthesis)
 
-📄 **[Click here to read the full 6-page PDF](./no-free-clock.pdf)**
+📄 **[Click here to read the full 6-page PDF](./no_free_clock.pdf)**
 
 ## What This Is (and Isn't)
 This is a **conceptual synthesis and order-of-magnitude thought-experiment**, not a peer-reviewed claim of novelty. 
