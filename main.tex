@@ -117,9 +117,10 @@ Because $T$ cancels against $\sqrt{2t_P/T}$ at every rung, the required atom/ion
   \label{fig:entanglement}
 \end{figure}
 
-\section{Blueprint: Differential Dual-Node Clock Architecture}
+\section{Blueprint: Differential Dual-Node Causal Architecture}
 
 Because general relativity provides no global master clock---demonstrated operationally by Pulsar Timing Arrays, LIGO's H1--L1 $\pm 10.01\,\mathrm{ms}$ causal light-travel window, and LISA's Time-Delay Interferometry (TDI)---any clean test links two or more local nodes ($A, B$) over a baseline $L$ with tunable separation $d$ and relative angle $\theta$, as illustrated in Fig.~\ref{fig:arch}.
+In rigid, equal-arm tabletop interferometers (QUEST, GQuEST), common-mode laser frequency noise is rejected optically at the beam-splitter dark port before readout; in unequal-arm or free-flying clock networks (LISA, clock-satellite pairs), the analogous cancellation is performed algebraically in post-processing via TDI. In both regimes, cross-correlation $C_{AB}(f, d, \theta)$ between distinct nodes isolates true spacetime correlations from local and common-mode noise.
 
 \begin{figure}[!htbp]
 \centering
@@ -129,13 +130,14 @@ Because general relativity provides no global master clock---demonstrated operat
   \node[draw=navy, thick, rounded corners=4pt, fill=softbg, text width=3.5cm, align=center, minimum height=1.25cm] (B) at (9.4,0)
     {\textbf{Node B}\\Partner Clock /\\Interferometer Arm};
   \node[draw=accent, thick, rounded corners=4pt, fill=white, text width=8.2cm, align=center, minimum height=1.0cm] (tdi) at (4.7,-1.75)
-    {\textbf{Time-Delay Recombination (TDI-like Differential Stage)}\\Cancels classical laser/oscillator drift $\;\longrightarrow\;$ outputs $C_{AB}(f, d, \theta)$};
+    {\textbf{Differential Common-Mode Rejection} (Optical dark port / TDI)\\
+Suppresses laser/oscillator drift $\longrightarrow$ outputs $C_{AB}(f, d, \theta)$};
 
   \draw[<->, very thick, navy] (A.east) -- node[above]{optical link ($T = 2L/c$, separation $d$, angle $\theta$)} (B.west);
   \draw[->, thick, accent] (A.south) |- (tdi.west);
   \draw[->, thick, accent] (B.south) |- (tdi.east);
 \end{tikzpicture}
-\caption{Conceptual dual-node causal timing network. Rather than trusting one ideal clock, delayed cross-correlation $C_{AB}(f,d,\theta)$ centered near $f_c = c/(2L)$ isolates true spacetime correlations from local and common-mode noise.}
+\caption{Conceptual dual-node causal timing network. Rather than trusting one ideal clock, common-mode rejection (via optical dark-fringe cancellation in tabletop interferometers or algebraic TDI in long-baseline clock links) followed by cross-correlation $C_{AB}(f, d, \theta)$ centered near $f_c = c/(2L)$ isolates true spacetime correlations from local and technical drift.}
 \label{fig:arch}
 \end{figure}
 
@@ -150,7 +152,7 @@ Table~\ref{tab:fingerprints} separates candidate quantum-spacetime jitter from t
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Noise Source} & \textbf{Spatial Correlation ($A$ vs.\ $B$)} & \textbf{Frequency Signature} & \textbf{TDI Cancellation?} \\
+\textbf{Noise Source} & \textbf{Spatial Correlation ($A$ vs.\ $B$)} & \textbf{Frequency Signature} & \textbf{Common-Mode Rejection (Optical / TDI)?} \\
 \midrule
 \textbf{1. Local ``sneezes''}\newline (atomic, thermal, readout)
   & Zero across separate nodes; averages down as $1/\sqrt{T_{\mathrm{int}}}$
@@ -159,7 +161,7 @@ Table~\ref{tab:fingerprints} separates candidate quantum-spacetime jitter from t
 \textbf{2. Common-mode drift}\newline (laser / cavity / oscillator)
   & $\sim 100\%$ locked, independent of separation $d$ and angle $\theta$
   & Low-frequency ($1/f$, thermal drift) with predictable phase lag
-  & Yes --- cleanly subtracted by delayed recombination \\[6pt]
+  & Yes --- nulled optically at dark port or subtracted via TDI \\[6pt]
 \textbf{3. Classical GWs}\newline (e.g., GW250114, PTAs)
   & Quadrupolar ($+/\times$ polarization flip, e.g., H1--L1 $-1$ sign; Hellings--Downs curve); flat plane wave on Earth ($\Delta t_{\mathrm{curv}} \sim 6\times 10^{-21}\,\mathrm{s}$ for $400\,\mathrm{Mpc}$)
   & Coherent chirps (Hz--kHz, dHz) or red stochastic power law (nHz)
@@ -174,8 +176,8 @@ Table~\ref{tab:fingerprints} separates candidate quantum-spacetime jitter from t
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\textwidth]{fig_cross_corr.pdf}
-  \caption{Synthetic demonstration of the four-noise fingerprint matrix ($L = 7\,\mathrm{m}$, $f_c = c/(2L) \approx 21.4\,\mathrm{MHz}$, $M = 6{,}000$ segments; independent local noises added in quadrature). \textbf{(a)}~In raw single-node strain, the benchmark holographic envelope ($\sqrt{t_P}$) is buried beneath white local noise, narrow single-node lines ($28$ and $35\,\mathrm{MHz}$), common-mode $1/f$ drift, and an anti-correlated GW tone ($12\,\mathrm{MHz}$). \textbf{(b)}~After TDI subtraction ($52\,\mathrm{dB}$ amplitude rejection), $\mathrm{Re}[C_{AB}(f)]$ cleanly separates all four components: the GW tone flips negative, the $28$ and $35\,\mathrm{MHz}$ single-node lines leave only zero-mean variance scatter, and the illustrative Gaussian causal-diamond bump appears for shared diamonds ($d = 0$) while vanishing in the disjoint control ($d \gg L$). \textbf{(c)}~Idealized broadband Dicke-radiometer integration time for $\mathrm{SNR} = 5$ across a \emph{flat} $\Delta f = 20\,\mathrm{MHz}$ band assuming white homodyne noise and zero optical/thermal loss (for $\sigma = 6.5\text{ MHz}$, matched-filter bandwidth is $\sqrt{\pi/2}\,\sigma \approx 8.1\text{ MHz}$). Real mirror coating noise, losses, and non-flat spectra push run times higher unless mitigated by dark-port photon counting.}
+  \includegraphics[width=0.86\textwidth]{fig_cross_corr.pdf}
+  \caption{Synthetic demonstration of the four-noise fingerprint matrix ($L = 7\,\mathrm{m}$, $f_c = c/(2L) \approx 21.4\,\mathrm{MHz}$, $M = 6{,}000$ segments; independent local noises added in quadrature). \textbf{(a)}~In raw single-node strain, the benchmark holographic envelope ($\sqrt{t_P}$) is buried beneath white local noise, narrow single-node lines ($28$ and $35\,\mathrm{MHz}$), common-mode $1/f$ drift, and an anti-correlated GW tone ($12\,\mathrm{MHz}$). \textbf{(b)}~After common-mode rejection ($52\,\mathrm{dB}$ suppression), $\mathrm{Re}[C_{AB}(f)]$ cleanly separates all four components: the GW tone flips negative, the $28$ and $35\,\mathrm{MHz}$ single-node lines leave only zero-mean variance scatter, and the illustrative Gaussian causal-diamond bump appears for shared diamonds ($d = 0$) while vanishing in the disjoint control ($d \gg L$). \textbf{(c)}~Idealized broadband Dicke-radiometer integration time for $\mathrm{SNR} = 5$ across a \emph{flat} $\Delta f = 20\,\mathrm{MHz}$ band assuming white homodyne noise and zero optical/thermal loss (for $\sigma = 6.5\,\mathrm{MHz}$, matched-filter bandwidth is $\sqrt{\pi/2}\,\sigma \approx 8.1\,\mathrm{MHz}$). Real mirror coating noise, losses, and non-flat spectra push run times higher unless mitigated by dark-port photon counting.}
   \label{fig:xcorr}
 \end{figure}
 
@@ -187,31 +189,32 @@ Table~\ref{tab:exp} summarizes the leading active experiments and proposals benc
 \centering
 \caption{Representative experiments and proposals benchmarking the watch wall and floor wall as of late 2026.}
 \label{tab:exp}
-\small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.55cm}}
 \toprule
 \textbf{Platform} & \textbf{Scale / Tech} & \textbf{Current Performance or Proposal} & \textbf{Primary Target} \\
 \midrule
 \textbf{QUEST} (Cardiff)
   & $\sim 1.8\,\mathrm{m}$ tabletop Michelson, MHz band
   & $3\times 10^{-20}\,\mathrm{Hz^{-1/2}}$ at $40\,\mathrm{MHz}$ (PRL 2025; $\sim 130\times$ above bare $\sqrt{t_P}$)
-  & High-frequency spacetime fluctuations \\[4pt]
+  & High-frequency spacetime fluctuations \\[2.5pt]
 \textbf{GQuEST} (Caltech / Fermilab / JPL)
   & $\sim 7\,\mathrm{m}$ tabletop, $1550\,\mathrm{nm}$ + SNSPD photon counting
   & Under construction (2026); dark-port counting strongly cuts wait time vs.\ homodyne (PRX 2025). Illustrative $10\,\mathrm{kW}$ model: $6.3\times 10^{-20}\,\mathrm{Hz^{-1/2}}$ homodyne floor; $\sim 270$ ideal signal photons/s ($\Delta f = 20\,\mathrm{MHz}$, zero loss)
-  & Verlinde--Zurek geontropic noise \\[4pt]
+  & Verlinde--Zurek geontropic noise \\[2.5pt]
 \textbf{Squeezed $^{27}\mathrm{Al}^{+}$ ion}
   & Single ion, $\sim 5\,\mathrm{MHz}$ trap
   & Proposal (PRL Apr.\ 2026): vacuum 2nd-order Doppler $\sim 2.1\times 10^{-19}$; $20\,\mathrm{dB}$ squeezing (ambitious; labs $\sim 10$--$15\,\mathrm{dB}$) boosts it to $\sim 2.1\times 10^{-17}$
-  & Superposed proper time (not Planck floor) \\[4pt]
+  & Superposed proper time (not Planck floor) \\[2.5pt]
 \textbf{$^{87}\mathrm{Sr}$ lattice} (JILA)
   & $\sim 40{,}000$ anchored atoms
   & $\sigma_y \approx 4.8\times 10^{-17}/\sqrt{\tau}$; $8.1\times 10^{-19}$ systematic (PRL 2024). Current optical-clock GHZ states reach $\sim 10$--$20$ atoms
-  & Redshift, dark matter, clock networks \\[4pt]
+  & Redshift, dark matter, clock networks \\[2.5pt]
 \textbf{$^{229}\mathrm{Th\!:\!CaF_2}$ clock}
   & $2.0204\,\mathrm{PHz}$ ($148.4\,\mathrm{nm}$) solid-state isomer
   & First operational clocks (Oct.\ 2026): $\sim 5\times 10^{-13}$ to $3\times 10^{-12}$ at $1\,\mathrm{s}$ (reported approaching $\sim 10^{-15}$/day; $3\times 10^{-12}/\sqrt{86{,}400}\approx 1.0\times 10^{-14}$); $\sim 195\,\mathrm{K}$ zero-shift point targets $<10^{-18}$
-  & High-$f$ nuclear clock; defect-limited ($\sim 18\,\mathrm{kHz}$ min.\ linewidth) \\[4pt]
+  & High-$f$ nuclear clock; defect-limited ($\sim 18\,\mathrm{kHz}$ min.\ linewidth) \\[2.5pt]
 \textbf{Clock-satellite pair} (Ganapathy \emph{et al.})
   & Two spacecraft, $\sim 10^7\,\mathrm{km}$, 19-digit Sr/Yb/Lu clocks
   & Proposal (PRD Dec.\ 2026) exchanging continuous laser pulses
